@@ -17,11 +17,14 @@ A short comedy ad for Qin Academy's ENGR 213 final-exam crash course. Tutor Chet
 | 10-storyboard-real-footage-frames.png | The storyboard built from real frames of the footage, with the lines as speech balloons |
 | 11-character-chet.png | Chet in the ad wardrobe: face, front, back |
 | 12-character-chet-face-reference.png | Chet's face and build reference |
-| 13-character-omar.png · 14-character-omar-face.png | Omar: face, front, back, plus a face close-up |
-| 15-location-classroom-sheet.png | The classroom: wide, presenter spot, desk spot, window |
-| 16-location-presenter-spot.png | Where Chet stands to talk to camera (blind closed and blank) |
-| 17–19 product-*.png | Product sheets: KD (Kraft Dinner), coffee cups, desk props (calculator, thermometer, notes, notebook, iPad) |
-| 20–23 prompts-*.md | The prompts used to make the sheets and the comic pages |
+| 13-character-omar.png | **Omar's main sheet:** face, front, back in the black striped sweater and beige trousers, on grey (same layout as Chet's) |
+| 14-character-omar-real-photos.png | Omar's sheet built from his real photos, for checking likeness |
+| 15-character-omar-face.png | Omar's face close-up |
+| 16-character-omar-finals-jail-outfit.png | Extra concept, not in this script: Omar in an orange "Concordia Finals Jail" jumpsuit |
+| 17-location-classroom-sheet.png | The classroom: wide, presenter spot, desk spot, window |
+| 18-location-presenter-spot.png | Where Chet stands to talk to camera (blind closed and blank) |
+| 19–21 product-*.png | Product sheets: KD (Kraft Dinner), coffee cups, desk props (calculator, thermometer, notes, notebook, iPad) |
+| 22–25 prompts-*.md | The prompts used to make the sheets and the comic pages |
 
 ## The story in 5 scenes
 
