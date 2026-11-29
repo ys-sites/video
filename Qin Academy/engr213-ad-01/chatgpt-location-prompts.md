@@ -4,6 +4,37 @@ No Chinese lettering, no window blind with characters, and no street or neon bac
 
 ---
 
+## Location sheet for Higgsfield (use this first)
+
+Matches the camera angles already shot in `ENGR213.MOV` and `Engr 213.MOV`, so Higgsfield can replace the background without the perspective jumping. The room is empty: the props come later from the product sheets. Attach `refs/chet-front.jpg`, `refs/chet-ipad.jpg` and `refs/student-desk.jpg` as the layout and angle reference.
+
+```
+Create a location reference sheet for a live-action ad. Use the attached photos only for room layout, camera angle and lighting direction — remove everything else.
+
+Sheet: 16:9, plain neutral grey border, four tall 9:16 panels side by side with thin light dividers, a small label under each. Photoreal, phone-camera look, no people.
+
+Location: the same small tutoring classroom as the photos, late at night, cleaned up:
+- clean off-white walls, completely bare
+- the window covered by a closed, plain light-grey roller blind — totally blank, nothing printed on it, nothing visible outside, no light from the street
+- long black laminate tables with white X-frame legs, pushed together in rows
+- black chrome cantilever chairs
+- dark grey carpet tiles with a subtle lighter line pattern
+- cool white fluorescent ceiling light, slightly tired after-hours feel, soft shadows
+- tables empty: no papers, cups, bottles or bags
+
+Panels:
+1. WIDE — the whole room from the doorway at standing eye level, rows of tables and chairs, window wall on the right.
+2. PRESENTER SPOT — the exact angle of the attached Chet photos: vertical frame, camera at chest height, bare wall on the left, the blank blind on the right, a black table running along each side, chairs on the left, carpet at the bottom. Empty space in the middle where a person stands.
+3. DESK SPOT — the exact angle of the attached student photo: high angle looking down along the black table toward one black chrome chair at the far end where a person will slump. Table surface empty and clean.
+4. WINDOW DETAIL — the blank light-grey blind and white window frame, close up, showing there is no writing and no view.
+
+Keep the furniture, colours and light identical across all four panels. No text, no letters, no Chinese characters, no logos, no posters, no neon, no window view, no watermark.
+```
+
+If it sneaks writing onto the blind or a view outside, reply: "Same image, but the blind is completely plain and nothing is visible through the window."
+
+---
+
 ## Step 1. Ideas (text only)
 
 ```
