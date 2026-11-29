@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGR 213 Photo Storyboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Caveat:wght@700&display=swap">
+<style>
+:root{--paper:#f3f1ec;--ink:#14161a;--muted:#5b5a55;--card:#fff;--hl:#ffe15a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Comic Neue","Comic Sans MS",cursive;padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 42px/1 Bangers,Impact,sans-serif;letter-spacing:1px;margin:0 0 6px}
+header p{margin:0 0 4px;color:var(--muted)}
+.key{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.key span{border:2px solid var(--ink);padding:2px 8px;font-size:13px}
+.scene{margin-top:26px}
+.scene h2{font:400 30px/1 Bangers,Impact,sans-serif;letter-spacing:1px;margin:0 0 10px}
+.scene h2 small{font:700 14px "Comic Neue",cursive;color:var(--muted);letter-spacing:0;margin-left:8px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.panel{margin:0;background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.panel svg{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.panel figcaption{padding:8px 10px 10px;font-size:13px}
+.id{font:400 20px/1 Bangers,Impact,sans-serif}.id span{font:700 12px "Comic Neue",cursive;color:var(--muted);margin-left:6px}
+dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}dt{font-weight:700;color:var(--muted)}dd{margin:0}
+.flag{background:var(--hl);padding:0 4px}
+body.single{padding:0;background:#fff}body.single header,body.single h2,body.single figcaption{display:none}
+body.single .strip{display:block}body.single .panel{border:0;box-shadow:none;width:720px}body.single .panel svg{border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>ENGR 213 — Photo storyboard v1</h1>
+<p>Real frames from your takes (ENGR213.MOV, Engr 213.MOV), one per action, with the script's lines as balloons.</p>
+<p>The tag on each frame says what still has to change: the background swap, props to add, or a missing shot.</p>
+<div class="key"><span style="background:#2f7bd9;color:#fff">BG SWAP</span><span style="background:#ff8a3d">ADD PROPS</span><span style="background:#c8202e;color:#fff">PICKUP</span><span style="background:#1f9d55;color:#fff">OK AS SHOT</span><span style="background:#7a4cc2;color:#fff">SCREEN / GFX</span></div>
+</header>
+<main id="board"></main>
+</div>
+<script>
+const INK='#14161a',FC="'Comic Neue','Comic Sans MS',cursive",FD="Bangers,Impact,sans-serif";
+const K=`stroke="${INK}" stroke-linejoin="round" stroke-linecap="round"`;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function wrap(t,n){const w=t.split(' ');const L=[];let l='';for(const x of w){if((l+' '+x).trim().length>n&&l){L.push(l);l=x}else l=(l+' '+x).trim()}if(l)L.push(l);return L}
+function tl(L,x,y,fs,a='middle',fill=INK,fam=FC){return `<text x="${x}" y="${y}" font-family="${fam}" font-weight="700" font-size="${fs}" fill="${fill}" text-anchor="${a}">`+L.map((l,i)=>`<tspan x="${x}" dy="${i?fs*1.18:0}">${esc(l)}</tspan>`).join('')+`</text>`}
+function balloon(x,y,w,text,tail,fs=16,who){const L=wrap(text,Math.floor(w/(fs*.5)));const h=L.length*fs*1.18+18+(who?12:0);
+ const [tx,ty]=tail;const bx=Math.min(Math.max(tx,x+24),x+w-24);const t=`M${bx-12} ${y+h-4} L${tx} ${ty} L${bx+12} ${y+h-4}Z`;
+ return `<path d="${t}" fill="#fff" ${K} stroke-width="3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff" ${K} stroke-width="3"/><path d="${t}" fill="#fff"/>
+ ${who?`<text x="${x+w/2}" y="${y+15}" font-family="${FC}" font-weight="700" font-size="10" fill="#c8202e" text-anchor="middle">${who}</text>`:''}${tl(L,x+w/2,y+(who?28:22)+fs*.25,fs)}`}
+function cap(x,y,w,text,fs=13,fill='#ffe15a'){const L=wrap(text.toUpperCase(),Math.floor(w/(fs*.58)));const h=L.length*fs*1.18+12;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${K} stroke-width="2.5"/>${tl(L,x+8,y+fs+3,fs,'start')}`}
+function vo(x,y,w,text,fs=14){const L=wrap(text,Math.floor(w/(fs*.5)));const h=L.length*fs*1.18+30;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e9f3ff" ${K} stroke-width="2.5"/><text x="${x+8}" y="${y+14}" font-family="${FC}" font-weight="700" font-size="10" fill="#c8202e">CHET (V.O.)</text>${tl(L,x+8,y+30,fs,'start')}`}
+function sfx(t,x,y,size=46,rot=-8,fill='#ffe15a'){return `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="${FD}" font-size="${size}" fill="${fill}" stroke="${INK}" stroke-width="4" paint-order="stroke" text-anchor="middle">${t}</text>`}
+const TAG={bg:['BG SWAP','#2f7bd9','#fff'],props:['ADD PROPS','#ff8a3d',INK],pick:['PICKUP','#c8202e','#fff'],ok:['OK AS SHOT','#1f9d55','#fff'],gfx:['SCREEN / GFX','#7a4cc2','#fff']};
+function tags(list){let x=10,s='';for(const k of list){const [t,bg,fg]=TAG[k];const w=t.length*8.6+16;s+=`<rect x="${x}" y="606" width="${w}" height="24" rx="4" fill="${bg}" ${K} stroke-width="2"/><text x="${x+w/2}" y="623" font-family="${FC}" font-weight="700" font-size="13" fill="${fg}" text-anchor="middle">${t}</text>`;x+=w+6}return s}
+const frame=(id,over,t)=>`<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg"><image href="frames/${id}.jpg" width="360" height="640" preserveAspectRatio="xMidYMid slice"/>${over}${tags(t)}<rect x="1.5" y="1.5" width="357" height="637" fill="none" stroke="${INK}" stroke-width="3"/></svg>`;
+const hand=(x,y,t,fs=26,fill='#1b2a6b')=>`<text x="${x}" y="${y}" font-family="Caveat,cursive" font-weight="700" font-size="${fs}" fill="${fill}">${esc(t)}</text>`;
+const screenInset=(lines)=>`<g transform="translate(0 -60)"><rect x="20" y="300" width="320" height="200" rx="14" fill="#fff" ${K} stroke-width="3"/><text x="32" y="318" font-family="${FC}" font-weight="700" font-size="10" fill="#7a4cc2">CUT TO: iPad SCREEN RECORDING</text>${lines}</g>`;
+
+const P=[];const add=(scene,id,time,shot,action,audio,change,over,t)=>P.push({scene,id,time,shot,action,audio,change,over,t});
+add(1,'S1-01','0:00–0:03','ECU high angle · dolly across the desk','Pan over the crime scene.','Room tone','Add 2–3 more empty cups, the open KD box and the cold mac and cheese bowl (product sheets). Swap the room behind with plate B.',cap(12,12,170,'Camera pans →'),['props','bg']);
+add(1,'S1-02','0:03–0:05','CU high angle · lands on Omar','Omar face-down, calculator in hand.','One beat of silence','Plate B background, more cups in the foreground.',cap(12,12,200,'…calculator still in hand.'),['props','bg']);
+add(1,'S1-03','0:05–0:07','MS · eye level · presenter spot','Chet to camera, palm up.','CHET: "Unfortunately, we\'ve lost another engineering student to finals season."','Replace the window/blind (Chinese character, street neon) with plate A.',balloon(14,440,260,"Unfortunately, we've lost another engineering student to finals season.",[180,330],15),['bg']);
+add(1,'S1-04','0:07–0:08','MS · Chet reaches to Omar','Chet reaches across to Omar\'s wrist.','Clock tick','Plate A background. An insert ECU of two fingers on the wrist would sell the pulse check (pickup).',cap(12,12,160,'Checks pulse.'),['bg','pick']);
+add(1,'S1-05','0:08–0:10','MCU · finger up','Chet raises a finger: "but we\'re engineers".','CHET: "Now, we could call an ambulance… but we\'re engineers. Let\'s do some math."','Plate A background.',balloon(14,430,200,"Now, we could call an ambulance…",[150,330],15)+balloon(150,510,200,"…but we're engineers. Let's do some math.",[210,420],15),['bg']);
+add(2,'S2-01','0:10–0:12','MS · thermometer to the room','Not shot: Chet holds up a thermometer and reads the room.','CHET: "Room temperature? Twenty degrees."','PICKUP: same framing, holding the thermometer (props sheet). Plate A background.',balloon(150,24,196,"Room temperature? Twenty degrees.",[262,140],15)+sfx('BEEP!',300,330,34,10),['pick','bg']);
+add(2,'S2-02','0:12–0:14','CU · thermometer on Omar\'s forehead','Not shot: thermometer reads 30.0 °C.','SFX beep · CHET: "Body temperature? Thirty degrees."','PICKUP: insert of the thermometer at Omar\'s forehead, screen 30.0 °C.',balloon(14,24,230,"Body temperature? Thirty degrees.",[196,150],15)+cap(12,560,240,'Insert: thermometer 30.0 °C'),['pick']);
+add(2,'S2-03','0:14–0:15','Time card over the desk','The cup pile has grown.','Clock tick ×3, whoosh','Graphic card over a desk shot. Add more cups and the KD box.',sfx('ONE HOUR LATER…',180,330,40,-4),['gfx','props']);
+add(2,'S2-04','0:15–0:16','ECU · thermometer screen','Not shot: 28.0 °C.','SFX beep · CHET: "An hour later? Twenty-eight."','PICKUP: same insert as S2-02, screen 28.0 °C.',balloon(14,24,220,"An hour later? Twenty-eight.",[222,160],15)+cap(12,560,240,'Insert: thermometer 28.0 °C'),['pick']);
+add(2,'S2-05','0:16–0:20','MCU · to the lens','Chet straight to camera.','CHET: "Can we figure out exactly when differential equations killed him?"','Plate A background.',balloon(14,450,330,"Can we figure out exactly when differential equations killed him?",[180,330],16),['bg']);
+add(3,'S3-01','0:20–0:30','MS · Chet writes on the iPad, intercut with the screen','Newton\'s Law of Cooling.','CHET (V.O.): Newton\'s Law of Cooling…','Plate A background. Record the iPad screen separately.',vo(14,455,330,"Newton's Law of Cooling: the rate something cools is proportional to the temperature difference between it and its surroundings.",13)+screenInset(hand(40,370,"Newton's Law of Cooling",24,'#c8202e')+hand(40,430,'dT/dt = −k (T − 20)',32)),['bg','gfx']);
+add(3,'S3-02','0:30–0:38','MS / screen','Separate, integrate.','CHET (V.O.): "Separate, integrate, and we get this."','Plate A background · screen recording.',vo(14,455,330,"Separate, integrate, and we get this.",15)+screenInset(hand(40,370,'∫ dT/(T − 20) = −∫ k dt',24)+hand(40,440,'T(t) = 20 + C e^(−kt)',30,'#0b6b3a')),['bg','gfx']);
+add(3,'S3-03','0:38–0:48','MS / screen','Substitute both readings.','CHET (V.O.) over the writing','Plate A background · screen recording.',cap(14,455,330,'Substitutes the two readings, simplifies.')+screenInset(hand(40,370,'t=0: 30 = 20 + C → C = 10',22)+hand(40,420,'t=1h: 28 = 20 + 10e^(−k)',22)+hand(40,470,'k = ln 1.25 ≈ 0.223',24,'#0b6b3a')),['bg','gfx']);
+add(3,'S3-04','0:48–0:58','MS / screen','Plug in 37 °C.','CHET (V.O.): "…we substitute thirty-seven and solve for time."','Plate A background · screen recording.',vo(14,455,330,"Assuming his body temperature was thirty-seven degrees when he died, we substitute thirty-seven and solve for time.",12)+screenInset(hand(40,380,'37 = 20 + 10 e^(−0.223 t)',24)+hand(40,450,'t ≈ −2.38 h',32,'#c8202e')),['bg','gfx']);
+add(3,'S3-05','0:58–1:05','MCU · answer to camera','Chet delivers the answer.','CHET: "Two hours and twenty-three minutes ago."','Plate A background. Cut in the circled answer on the screen.',balloon(60,470,250,"Two hours and twenty-three minutes ago.",[110,400],16)+screenInset(hand(40,390,'t ≈ −2.38 h',26)+hand(60,450,'= 2 h 23 min',34,'#c8202e')+`<ellipse cx="160" cy="440" rx="120" ry="34" fill="none" stroke="#c8202e" stroke-width="4"/>`),['bg','gfx']);
+add(4,'S4-01','1:05–1:08','MS · Chet points at the body','Chet points down at Omar.','CHET: "Cause of death? Separation of variables."','Plate A background.',balloon(14,22,240,"Cause of death? Separation of variables.",[150,170],16),['bg']);
+add(4,'S4-02','1:08–1:10','MCU · Omar shoots up','Omar sits up, looking at Chet.','OMAR: "Is this going to be on the final?"','Plate B background (window/chairs behind him).',balloon(14,22,250,"Is this going to be on the final?",[230,250],18,'OMAR')+sfx('GASP!',290,520,40,10),['bg']);
+add(4,'S4-03','1:10–1:12','MCU · Chet deadpan','No reaction. One word.','CHET: "Absolutely."','Plate A background.',balloon(196,30,154,"Absolutely.",[212,118],22),['bg']);
+add(4,'S4-04','1:12–1:15','Whip-pan · Omar collapses','Omar drops back down below the desk.','SFX: THUD, paper flutter','Plate B background; KD box and extra cups on the desk.',sfx('THUD.',200,470,70,-6,'#ff6b4a'),['bg','props']);
+add(5,'S5-01','1:15–1:18','MCU · Chet to camera','Chet to camera, hand up.','CHET: "Don\'t become another statistic. ENGR 213 final exam crash course. Chet\'s Way."','Plate A background.',balloon(14,430,240,"Don't become another statistic.",[170,330],16)+balloon(110,505,236,"ENGR 213 final exam crash course. Chet's Way.",[290,488],16),['bg']);
+
+const SC={1:['Scene 1 — The Hook','0:00–0:10'],2:['Scene 2 — The Investigation','0:10–0:20'],3:['Scene 3 — The Solution','0:20–1:05'],4:['Scene 4 — The Punchline','1:05–1:15'],5:['Scene 5 — Call to Action','1:15–1:20']};
+const q=new URLSearchParams(location.hash.slice(1));const only=q.get('p'),os=q.get('scene');if(only)document.body.classList.add('single');
+let h='';for(const n of [1,2,3,4,5]){if(os&&+os!==n)continue;const ps=P.filter(p=>p.scene===n&&(!only||p.id===only));
+ const end=n===5&&!only?`<figure class="panel"><img src="panels/S5-02.png" alt="End card" style="display:block;width:100%;border-bottom:3px solid #14161a"><figcaption><div class="id">S5-02<span>1:18–1:20</span></div><dl><dt>Shot</dt><dd>End card · motion graphics</dd><dt>Change</dt><dd>Logo, date and registration link needed from Qin Academy.</dd></dl></figcaption></figure>`:'';
+ if(!ps.length&&!end)continue;
+ h+=`<section class="scene"><h2>${SC[n][0]}<small>${SC[n][1]}</small></h2><div class="strip">`+ps.map(p=>`<figure class="panel">${frame(p.id,p.over,p.t)}<figcaption><div class="id">${p.id}<span>${p.time}</span></div><dl><dt>Shot</dt><dd>${p.shot}</dd><dt>Action</dt><dd>${p.action}</dd><dt>Audio</dt><dd>${p.audio}</dd><dt>Change</dt><dd>${p.change}</dd></dl>${p.id==='S3-05'?'<p class="flag">Math check: 2 h 23 min is counted from the first reading (30 °C).</p>':''}</figcaption></figure>`).join('')+end+`</div></section>`}
+document.getElementById('board').innerHTML=h;
+</script>
+</body>
+</html>
