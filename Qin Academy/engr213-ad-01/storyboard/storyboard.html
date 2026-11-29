@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENGR 213 Storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{
+  --paper:#f6f1e4; --ink:#14161a; --muted:#5b5a55; --card:#fffdf7; --accent:#c8202e; --hl:#ffe15a;
+  --comic:"Comic Neue","Comic Sans MS","Segoe Print",cursive;
+  --display:"Bangers","Impact","Arial Black",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--comic);padding-inline:16px;padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto}
+header h1{font:400 44px/1 var(--display);letter-spacing:1px;margin:0 0 6px}
+header p{margin:0 0 4px;color:var(--muted)}
+.refs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 8px}
+.refs figure{margin:0;background:var(--card);border:2px solid var(--ink);padding:6px;width:180px}
+.refs img{display:block;width:100%;height:90px;object-fit:cover}
+.refs figcaption{font-size:12px;margin-top:4px}
+.scene{margin-top:28px}
+.scene h2{font:400 30px/1 var(--display);letter-spacing:1px;margin:0 0 10px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.scene h2 small{font:700 14px var(--comic);color:var(--muted);letter-spacing:0}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.panel{margin:0;background:var(--card);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.panel svg{display:block;width:100%;height:auto;border-bottom:3px solid var(--ink)}
+.panel figcaption{padding:8px 10px 10px;font-size:13px}
+.panel .id{font:400 20px/1 var(--display);letter-spacing:.5px}
+.panel .id span{font:700 12px var(--comic);color:var(--muted);margin-left:6px}
+.panel dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.panel dt{font-weight:700;color:var(--muted)}
+.panel dd{margin:0}
+.flag{background:var(--hl);padding:0 4px}
+body.single{padding:0;background:#fff}
+body.single header,body.single .scene h2,body.single figcaption,body.single .refs{display:none}
+body.single .strip{display:block}
+body.single .panel{border:0;box-shadow:none;width:720px}
+body.single .panel svg{border:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>ENGR 213 — "Death by Separation of Variables"</h1>
+  <p>Qin Academy ad #1 · comic storyboard v1 · 9:16 · ~80 s · 21 panels, one per action, timed to the script.</p>
+  <p>Drawn from: Chet's sheet (grey hoodie, glasses), Omar's sheet (black striped sweater), the night classroom (blank blind, black tables), the KD, coffee and props sheets.</p>
+  <div class="refs">
+    <figure><img src="../../Chet/Chet - Character Sheet.png" alt="Chet character sheet"><figcaption>Chet — character sheet</figcaption></figure>
+    <figure><img src="../../Omar student/Omar - Character Sheet.png" alt="Omar character sheet"><figcaption>Omar — character sheet</figcaption></figure>
+    <figure><img src="../refs/chet-front.jpg" alt="Classroom presenter spot"><figcaption>Location — presenter spot (plate A pending)</figcaption></figure>
+    <figure><img src="../sheets/kd-sheet-v1.png" alt="KD sheet"><figcaption>Product — KD</figcaption></figure>
+    <figure><img src="../sheets/coffee-sheet-v1.png" alt="Coffee sheet"><figcaption>Product — coffee</figcaption></figure>
+    <figure><img src="../sheets/props-sheet-v1.png" alt="Props sheet"><figcaption>Props — desk</figcaption></figure>
+  </div>
+</header>
+<main id="board"></main>
+</div>
+
+<script>
+/* ---------- palette ---------- */
+const C={ink:'#14161a',wall:'#ece6d8',wall2:'#e2dac9',blind:'#b6babe',blind2:'#a5aaaf',frame:'#f8f6f0',
+carpet:'#4b4e54',carpet2:'#666a71',table:'#1b1c20',table2:'#30333a',leg:'#f1f1ec',chrome:'#c2c7cd',
+cSkin:'#b07a55',cSkin2:'#91603f',cHair:'#1d1916',beard:'#58524e',beardG:'#a7a29c',hood:'#bfc9cd',hood2:'#a1aeb3',lining:'#4b5157',jog:'#17181b',
+oSkin:'#d9a982',oSkin2:'#bd8a64',oHair:'#2b1c14',oBeard:'#3d2a1e',sw:'#17191e',stripe:'#8f9298',trou:'#d4caaf',sneak:'#a9a9a6',
+red:'#c8202e',kdB:'#1652bd',kdY:'#ffc21c',mac:'#f6a623',paper:'#fbfaf5',lcd:'#cfdcbc',teal:'#1fa79a',sleeve:'#f3d63c',kraft:'#b98a58',green:'#2f6e43',hl:'#ffe15a'};
+const FC="'Comic Neue','Comic Sans MS',cursive",FD="Bangers,Impact,'Arial Black',sans-serif";
+const K=`stroke="${C.ink}" stroke-linejoin="round" stroke-linecap="round"`;
+const sw=w=>`stroke-width="${w}"`;
+const G=(t,s)=>`<g transform="${t}">${s}</g>`;
+
+/* ---------- shared defs ---------- */
+const DEFS=`<defs>
+<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#000" opacity=".18"/></pattern>
+<pattern id="carpetP" width="46" height="28" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+ <path d="M0 6H20M26 6H40M8 18H30M36 18H46M0 26H12" stroke="${C.carpet2}" stroke-width="2"/></pattern>
+<linearGradient id="tableG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26282e"/><stop offset=".55" stop-color="${C.table}"/><stop offset="1" stop-color="#101114"/></linearGradient>
+<linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${C.ink}"/></marker>
+</defs>`;
+const svg=inner=>`<svg viewBox="0 0 360 640" xmlns="http://www.w3.org/2000/svg">${DEFS}${inner}<rect x="1.5" y="1.5" width="357" height="637" fill="none" stroke="${C.ink}" stroke-width="3"/></svg>`;
+
+/* ---------- text helpers ---------- */
+function wrap(t,n){const w=t.split(' ');const L=[];let l='';for(const x of w){if((l+' '+x).trim().length>n&&l){L.push(l);l=x}else l=(l+' '+x).trim()}if(l)L.push(l);return L}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function tlines(L,x,y,fs,anchor='middle',family=FC,fill=C.ink,weight=700){
+  return `<text x="${x}" y="${y}" font-family="${family}" font-weight="${weight}" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">`+
+  L.map((l,i)=>`<tspan x="${x}" dy="${i?fs*1.18:0}">${esc(l)}</tspan>`).join('')+`</text>`}
+function balloon(x,y,w,text,tail,fs=16,who){
+  const L=wrap(text,Math.floor(w/(fs*.5)));const h=L.length*fs*1.18+18+(who?12:0);
+  const [tx,ty]=tail;const bx=Math.min(Math.max(tx,x+24),x+w-24);
+  const tl=`M${bx-12} ${y+h-4} L${tx} ${ty} L${bx+12} ${y+h-4}Z`;
+  return `<path d="${tl}" fill="#fff" ${K} ${sw(3)}/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff" ${K} ${sw(3)}/>
+  <path d="${tl}" fill="#fff"/>
+  ${who?`<text x="${x+w/2}" y="${y+15}" font-family="${FC}" font-weight="700" font-size="10" fill="${C.red}" text-anchor="middle">${who}</text>`:''}
+  ${tlines(L,x+w/2,y+(who?28:22)+fs*.25,fs)}`}
+function caption(x,y,w,text,fs=13,fill=C.hl){
+  const L=wrap(text.toUpperCase(),Math.floor(w/(fs*.58)));const h=L.length*fs*1.18+12;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${K} ${sw(2.5)}/>${tlines(L,x+8,y+fs+3,fs,'start')}`}
+function vo(x,y,w,text,fs=14){
+  const L=wrap(text,Math.floor(w/(fs*.5)));const h=L.length*fs*1.18+30;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e9f3ff" ${K} ${sw(2.5)}/>
+  <text x="${x+8}" y="${y+14}" font-family="${FC}" font-weight="700" font-size="10" fill="${C.red}">CHET (V.O.)</text>${tlines(L,x+8,y+30,fs,'start')}`}
+function sfx(t,x,y,size=46,rot=-8,fill=C.hl){
+  return `<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="${FD}" font-size="${size}" fill="${fill}" stroke="${C.ink}" stroke-width="4" paint-order="stroke" text-anchor="middle" letter-spacing="1">${t}</text>`}
+const hand=(x,y,t,fs=26,fill='#1b2a6b',rot=0)=>`<text x="${x}" y="${y}" transform="rotate(${rot} ${x} ${y})" font-family="Caveat,'Segoe Print',cursive" font-weight="700" font-size="${fs}" fill="${fill}">${esc(t)}</text>`;
+const speed=(x,y,n=5,len=40,ang=0)=>{let s='';for(let i=0;i<n;i++){s+=`<path d="M${x} ${y+i*9} l${len} 0" ${K} ${sw(2)} transform="rotate(${ang} ${x} ${y})"/>`}return s};
+
+/* ---------- location ---------- */
+function room(){return `
+<rect width="360" height="640" fill="${C.wall}"/><rect width="360" height="640" fill="url(#dots)" opacity=".5"/>
+<rect x="0" y="0" width="360" height="34" fill="#f3f0e8"/><path d="M0 34H360" ${K} ${sw(2)}/>
+<rect x="110" y="8" width="140" height="14" rx="3" fill="#ffffff" ${K} ${sw(2)}/><rect x="70" y="22" width="220" height="70" fill="url(#glow)"/>
+<rect x="212" y="78" width="150" height="300" fill="${C.frame}" ${K} ${sw(3)}/>
+<rect x="224" y="90" width="138" height="270" fill="${C.blind}" ${K} ${sw(2)}/>
+<path d="M224 118H362M224 175H362M224 232H362M224 289H362" stroke="${C.blind2}" stroke-width="2"/>
+<rect x="224" y="346" width="138" height="9" fill="${C.blind2}" ${K} ${sw(2)}/>
+<rect x="200" y="374" width="170" height="13" fill="${C.frame}" ${K} ${sw(2.5)}/>
+<rect x="0" y="452" width="360" height="11" fill="${C.frame}" ${K} ${sw(2)}/>
+<rect x="0" y="462" width="360" height="178" fill="${C.carpet}"/><rect x="0" y="462" width="360" height="178" fill="url(#carpetP)"/>
+<path d="M0 462H360" ${K} ${sw(2.5)}/>`}
+function chairL(x,y){return `<path d="M${x} ${y} l0 -95 q0 -8 8 -8 l34 0 q8 0 8 8 l0 70" fill="#202227" ${K} ${sw(2.5)}/>
+<path d="M${x-4} ${y} l58 0 l0 10 l-58 0Z" fill="#202227" ${K} ${sw(2.5)}/>
+<path d="M${x+4} ${y+10} l-6 70 l50 0 M${x+48} ${y+10} l4 72" fill="none" stroke="${C.chrome}" stroke-width="4"/>`}
+function tablesPresenter(){return `
+${chairL(18,520)}
+<path d="M-10 455 L96 448 L120 470 L-10 480Z" fill="${C.table}" ${K} ${sw(3)}/><path d="M-10 480 L120 470 L120 478 L-10 489Z" fill="#0d0e10" ${K} ${sw(2)}/>
+<path d="M60 480 L20 600 M60 480 L100 600 M100 600 L20 600" fill="none" stroke="${C.leg}" stroke-width="5"/>
+<path d="M238 388 L362 384 L362 640 L332 640Z" fill="url(#tableG)" ${K} ${sw(3)}/><path d="M262 392 L362 520" stroke="#3b3e46" stroke-width="5" opacity=".7"/>`}
+function deskTop(withCarpet=true){return `
+<rect width="360" height="640" fill="url(#tableG)"/>
+${withCarpet?`<path d="M250 0 L360 0 L360 150Z" fill="${C.carpet}"/><path d="M250 0 L360 0 L360 150Z" fill="url(#carpetP)"/><path d="M250 0 L360 150" ${K} ${sw(3)}/>`:''}
+<path d="M0 410 L360 250" stroke="#0b0c0e" stroke-width="3"/><path d="M40 0 L320 640" stroke="#ffffff" stroke-opacity=".06" stroke-width="40"/>`}
+
+/* ---------- props ---------- */
+function redCup(x,y,s=1,r=0,lidOff=false){return G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`
+<path d="M-24 -34 L24 -34 L18 40 L-18 40Z" fill="${C.red}" ${K} ${sw(3)}/>
+<path d="M-12 -22 q6 10 0 22 q-6 12 4 22" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+${lidOff?`<ellipse cx="0" cy="-34" rx="24" ry="7" fill="#5a3a22" ${K} ${sw(2.5)}/>`:
+`<path d="M-27 -34 L27 -34 L25 -44 L-25 -44Z" fill="#fff" ${K} ${sw(2.5)}/><path d="M-20 -44 L20 -44 L16 -50 L-16 -50Z" fill="#fff" ${K} ${sw(2.5)}/>`}`)}
+function whiteCup(x,y,s=1,r=0){return G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`
+<path d="M-24 -34 L24 -34 L18 40 L-18 40Z" fill="#fff" ${K} ${sw(3)}/>
+<path d="M-23 -8 L23 -8 L20 22 L-20 22Z" fill="${C.kraft}" ${K} ${sw(2.5)}/>
+<path d="M-22 -26 L22 -26" stroke="${C.green}" stroke-width="5"/><circle cx="-8" cy="30" r="3" fill="${C.red}"/><circle cx="8" cy="31" r="3" fill="${C.green}"/>
+<path d="M-27 -34 L27 -34 L25 -44 L-25 -44Z" fill="#fff" ${K} ${sw(2.5)}/>`)}
+function kdBox(x,y,s=1,r=0,open=false){return G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`
+<rect x="-32" y="-56" width="64" height="112" rx="3" fill="${C.kdB}" ${K} ${sw(3)}/>
+${open?`<path d="M-32 -56 L-22 -74 L10 -70 L32 -56" fill="#9aa4b4" ${K} ${sw(2.5)}/>`:''}
+<text x="0" y="-12" font-family="${FD}" font-size="34" fill="${C.kdY}" stroke="${C.ink}" stroke-width="2.5" paint-order="stroke" text-anchor="middle">KD</text>
+<text x="0" y="4" font-family="${FC}" font-weight="700" font-size="9" fill="#fff" text-anchor="middle">ORIGINAL</text>
+<ellipse cx="-2" cy="26" rx="18" ry="10" fill="${C.mac}" ${K} ${sw(2)}/><path d="M14 22 L30 12" stroke="#d9dde2" stroke-width="4"/>`)}
+function bowl(x,y,s=1){return G(`translate(${x} ${y}) scale(${s})`,`
+<ellipse cx="0" cy="0" rx="40" ry="16" fill="${C.mac}" ${K} ${sw(3)}/>
+<path d="M-40 0 Q-36 34 0 36 Q36 34 40 0" fill="#fff" ${K} ${sw(3)}/>
+<path d="M-24 -2 q4 -5 8 0 M-4 -6 q4 -5 8 0 M14 -1 q4 -5 8 0 M-14 6 q4 -5 8 0 M6 6 q4 -5 8 0" fill="none" stroke="#c97c10" stroke-width="2.5"/>
+<path d="M6 -4 L22 -62" stroke="#c8ccd2" stroke-width="6" stroke-linecap="round"/><path d="M6 -4 L22 -62" ${K} ${sw(1.5)} fill="none"/>`)}
+function calc(x,y,s=1,r=0){return G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`
+<rect x="-22" y="-36" width="44" height="72" rx="6" fill="#23252a" ${K} ${sw(3)}/>
+<rect x="-16" y="-30" width="32" height="14" rx="2" fill="${C.lcd}" ${K} ${sw(1.5)}/>
+${[0,1,2,3].map(r=>[0,1,2,3].map(c=>`<rect x="${-16+c*8.5}" y="${-10+r*10}" width="6" height="6" rx="1.5" fill="${r==3&&c==3?'#d94a2b':'#7d8189'}"/>`).join('')).join('')}`)}
+function paper(x,y,r=0,kind='notes',s=1){
+  const lines=kind==='exam'?`<path d="M-30 -30 H24 M-30 -20 H30 M-30 -10 H10 M-30 20 H30 M-30 30 H18" stroke="#9a9a9a" stroke-width="2.5"/>`:
+  `${hand(-34,-18,'dT/dt=-k(T-20)',13,'#3a3a6a')}${hand(-34,2,'∫ dT/(T-20)',13,'#3a3a6a')}${hand(-30,24,'T = 20+Ce^-kt',13,'#3a3a6a')}<path d="M-34 34 L10 40" stroke="#3a3a6a" stroke-width="2"/>`;
+  return G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`<rect x="-42" y="-52" width="84" height="104" fill="${C.paper}" ${K} ${sw(2.5)}/>${lines}`)}
+function notebook(x,y,r=0){return G(`translate(${x} ${y}) rotate(${r})`,`<rect x="-40" y="-30" width="80" height="60" fill="${C.teal}" ${K} ${sw(2.5)}/><rect x="-36" y="-26" width="72" height="52" fill="#fff" ${K} ${sw(1.5)}/><path d="M-36 -26 V26" stroke="#888" stroke-width="5" stroke-dasharray="2 4"/><rect x="36" y="-20" width="6" height="8" fill="#ff7a59"/><rect x="36" y="-6" width="6" height="8" fill="#ffd166"/>`)}
+function sleeveDoc(x,y,r=0){return G(`translate(${x} ${y}) rotate(${r})`,`<rect x="-46" y="-34" width="92" height="68" fill="${C.paper}" ${K} ${sw(2)}/><rect x="-50" y="-38" width="92" height="68" fill="${C.sleeve}" fill-opacity=".78" ${K} ${sw(2.5)}/>`)}
+function thermo(x,y,s=1,r=0,read='30.0'){return G(`translate(${x} ${y}) rotate(${r}) scale(${s})`,`
+<path d="M-50 -14 Q-50 -26 -36 -26 L40 -22 Q52 -20 52 -8 L52 6 Q52 16 40 16 L6 16 L-6 58 Q-8 66 -18 64 L-30 62 Q-38 60 -34 50 L-26 16 L-36 16 Q-50 16 -50 2Z" fill="#fbfbf9" ${K} ${sw(3)}/>
+<rect x="-34" y="-16" width="48" height="24" rx="4" fill="${C.lcd}" ${K} ${sw(2)}/>
+<text x="-10" y="2" font-family="Consolas,monospace" font-weight="700" font-size="14" fill="#1b2a1b" text-anchor="middle">${read}°</text>
+<circle cx="50" cy="-1" r="6" fill="#7fd1ff" ${K} ${sw(2)}/>`)}
+function ipad(x,y,w,h,inner='',r=0){return G(`translate(${x} ${y}) rotate(${r})`,`<rect x="0" y="0" width="${w}" height="${h}" rx="${Math.min(w,h)*.07}" fill="#c9ccd1" ${K} ${sw(3)}/><rect x="${w*.05}" y="${h*.04}" width="${w*.9}" height="${h*.92}" rx="6" fill="#fff" ${K} ${sw(1.5)}/>${inner}`)}
+
+/* ---------- Chet ---------- */
+function chetHead(m='talk',b='flat'){
+  const mouth={talk:`<ellipse cx="0" cy="31" rx="7" ry="5" fill="#5b1f1f" ${K} ${sw(2)}/>`,
+    flat:`<path d="M-8 31 L8 31" ${K} ${sw(3)}/>`,smirk:`<path d="M-8 32 Q2 34 10 27" fill="none" ${K} ${sw(3)}/>`,
+    wide:`<path d="M-11 27 Q0 25 11 27 Q8 40 0 40 Q-8 40 -11 27Z" fill="#5b1f1f" ${K} ${sw(2)}/>`}[m];
+  const brow={flat:`<path d="M-28 -21 L-8 -20 M8 -20 L28 -21" ${K} ${sw(4)}/>`,
+    up:`<path d="M-28 -25 Q-18 -31 -8 -26 M8 -26 Q18 -31 28 -25" fill="none" ${K} ${sw(4)}/>`,
+    sk:`<path d="M-28 -21 L-8 -20 M8 -25 Q18 -31 28 -26" fill="none" ${K} ${sw(4)}/>`}[b];
+  let speck='';for(let i=0;i<26;i++){const a=i*2.39,rr=12+((i*7)%20);speck+=`<circle cx="${(Math.cos(a)*rr).toFixed(1)}" cy="${(34+Math.sin(a)*rr*.5).toFixed(1)}" r="1.3" fill="${C.beardG}"/>`}
+  return `
+<ellipse cx="-36" cy="2" rx="7" ry="11" fill="${C.cSkin}" ${K} ${sw(2.5)}/><ellipse cx="36" cy="2" rx="7" ry="11" fill="${C.cSkin}" ${K} ${sw(2.5)}/>
+<path d="M-34 -22 Q-37 28 -19 47 Q0 62 19 47 Q37 28 34 -22 Q30 -52 0 -54 Q-30 -52 -34 -22Z" fill="${C.cSkin}" ${K} ${sw(3)}/>
+<path d="M18 -30 Q30 0 22 30 Q34 10 33 -20Z" fill="${C.cSkin2}" opacity=".45"/>
+<path d="M-34 -4 Q-35 34 -18 49 Q0 63 18 49 Q35 34 34 -4 Q31 16 22 22 Q12 17 0 19 Q-12 17 -22 22 Q-31 16 -34 -4Z" fill="${C.beard}" ${K} ${sw(2)}/>
+${speck}<ellipse cx="0" cy="47" rx="11" ry="6" fill="${C.beardG}" opacity=".75"/>
+<path d="M-15 24 Q0 16 15 24 Q0 21 -15 24Z" fill="#3a3531" ${K} ${sw(1.5)}/>
+${mouth}
+<path d="M0 -4 Q-5 10 -6 13 Q0 16 6 13" fill="none" ${K} ${sw(2.5)}/>
+<ellipse cx="-17" cy="-6" rx="3.3" ry="3.8" fill="${C.ink}"/><ellipse cx="17" cy="-6" rx="3.3" ry="3.8" fill="${C.ink}"/>
+${brow}
+<rect x="-30" y="-16" width="25" height="18" rx="4" fill="#dff0f7" fill-opacity=".25" ${K} ${sw(3)}/><rect x="5" y="-16" width="25" height="18" rx="4" fill="#dff0f7" fill-opacity=".25" ${K} ${sw(3)}/>
+<path d="M-5 -9 Q0 -12 5 -9 M-30 -10 L-37 -6 M30 -10 L37 -6" fill="none" ${K} ${sw(2.5)}/>
+<path d="M-38 -16 L-41 -44 L-31 -50 L-30 -66 L-17 -58 L-10 -77 L0 -63 L11 -80 L17 -62 L29 -73 L30 -54 L41 -47 L38 -16 Q34 -36 14 -40 L6 -34 L-4 -40 Q-28 -40 -38 -16Z" fill="${C.cHair}" ${K} ${sw(2.5)}/>`}
+function chetArms(p){
+  if(p==='rest')return `<path d="M-86 92 Q-106 180 -100 310 L-76 310 Q-80 190 -68 118Z" fill="${C.hood}" ${K} ${sw(3)}/><path d="M86 92 Q106 180 100 310 L76 310 Q80 190 68 118Z" fill="${C.hood2}" ${K} ${sw(3)}/>`;
+  if(p==='gesture')return `<path d="M86 92 Q106 180 100 310 L76 310 Q80 190 68 118Z" fill="${C.hood2}" ${K} ${sw(3)}/>
+  <path d="M-86 92 Q-110 160 -96 214 Q-84 236 -40 206 L-46 186 Q-74 202 -76 188 Q-78 150 -66 118Z" fill="${C.hood}" ${K} ${sw(3)}/>
+  <path d="M-46 186 Q-20 168 -6 172 Q4 176 -4 184 Q10 186 6 194 Q-6 206 -40 208Z" fill="${C.cSkin}" ${K} ${sw(2.5)}/>`;
+  if(p==='point')return `<path d="M-86 92 Q-106 180 -100 310 L-76 310 Q-80 190 -68 118Z" fill="${C.hood}" ${K} ${sw(3)}/>
+  <path d="M86 92 Q112 150 92 196 Q70 214 40 190 L48 172 Q66 184 70 172 Q76 140 68 118Z" fill="${C.hood2}" ${K} ${sw(3)}/>
+  <circle cx="40" cy="176" r="16" fill="${C.cSkin}" ${K} ${sw(2.5)}/><ellipse cx="38" cy="168" rx="8" ry="9" fill="${C.cSkin2}" ${K} ${sw(2)}/>`;
+  if(p==='thermo')return `<path d="M-86 92 Q-106 180 -100 310 L-76 310 Q-80 190 -68 118Z" fill="${C.hood}" ${K} ${sw(3)}/>
+  <path d="M84 94 Q130 96 166 104 L164 134 Q124 132 82 136Z" fill="${C.hood2}" ${K} ${sw(3)}/>
+  ${thermo(188,96,.85,-6,'20.0')}<path d="M160 104 Q176 100 182 110 Q186 124 176 134 L162 134Z" fill="${C.cSkin}" ${K} ${sw(2.5)}/>`;
+  if(p==='ipad')return `<path d="M-86 92 Q-108 150 -96 186 L-46 176 Q-70 160 -66 118Z" fill="${C.hood}" ${K} ${sw(3)}/><path d="M86 92 Q108 150 96 186 L46 176 Q70 160 66 118Z" fill="${C.hood2}" ${K} ${sw(3)}/>
+  ${G('translate(-74 150) rotate(-4)',`<rect width="150" height="104" rx="9" fill="#c9ccd1" ${K} ${sw(3)}/><rect x="7" y="6" width="136" height="92" rx="5" fill="#5f87b5" ${K} ${sw(1.5)}/>`)}
+  <path d="M-80 172 q-6 22 14 24 l12 -2 q-2 -20 -26 -22Z" fill="${C.cSkin}" ${K} ${sw(2.5)}/><path d="M70 160 q20 2 16 26 l-16 4 q-4 -18 0 -30Z" fill="${C.cSkin}" ${K} ${sw(2.5)}/>
+  <path d="M40 150 L76 120" stroke="#f4f4f4" stroke-width="6" stroke-linecap="round"/><path d="M40 150 L76 120" ${K} ${sw(1.2)}/>`;
+  if(p==='cross')return `<path d="M-86 92 Q-106 150 -92 180 L60 196 Q80 176 60 164 L-60 150 Q-70 130 -66 118Z" fill="${C.hood}" ${K} ${sw(3)}/><path d="M86 92 Q106 150 92 180 L-60 192 Q-80 176 -60 166 L60 152 Q70 130 66 118Z" fill="${C.hood2}" ${K} ${sw(3)}/>
+  <ellipse cx="-66" cy="182" rx="11" ry="9" fill="${C.cSkin}" ${K} ${sw(2)}/><ellipse cx="66" cy="168" rx="11" ry="9" fill="${C.cSkin}" ${K} ${sw(2)}/>`;
+  return ''}
+function chet(x,y,s=1,o={}){const {m='talk',b='flat',p='rest',legs=false}=o;
+  return G(`translate(${x} ${y}) scale(${s})`,`
+${legs?`<path d="M-62 300 L-58 470 L-16 470 L-6 326 L6 326 L16 470 L58 470 L62 300Z" fill="${C.jog}" ${K} ${sw(3)}/><path d="M0 300 L0 326" stroke="#555" stroke-width="2"/>
+<path d="M-66 468 L-12 468 L-8 492 L-70 492Z" fill="#fff" ${K} ${sw(3)}/><path d="M-60 474 L-26 474 L-24 486 L-62 486Z" fill="${C.ink}"/>
+<path d="M12 468 L66 468 L70 492 L8 492Z" fill="#fff" ${K} ${sw(3)}/><path d="M24 474 L58 474 L60 486 L22 486Z" fill="${C.ink}"/>`:''}
+<path d="M-14 44 L-14 66 L14 66 L14 44Z" fill="${C.cSkin2}" ${K} ${sw(2)}/>
+<path d="M-36 64 Q-74 68 -86 92 L-98 310 L98 310 L86 92 Q74 68 36 64 Q20 84 0 84 Q-20 84 -36 64Z" fill="${C.hood}" ${K} ${sw(3)}/>
+<path d="M40 70 Q80 80 88 130 L96 306 L60 306 Q70 200 40 90Z" fill="${C.hood2}" opacity=".6"/>
+<path d="M-38 66 Q0 46 38 66 Q22 86 0 86 Q-22 86 -38 66Z" fill="${C.lining}" ${K} ${sw(2.5)}/>
+<path d="M-32 74 Q-54 104 -80 150 M32 74 Q54 104 80 150" fill="none" stroke="${C.hood2}" stroke-width="2.5"/>
+<path d="M-48 206 L48 206 L58 268 L-58 268Z" fill="none" stroke="${C.hood2}" stroke-width="3"/>
+${chetArms(p)}
+${chetHead(m,b)}`)}
+
+/* ---------- Omar ---------- */
+function curls(cx,cy,rx,ry,n=34,seed=1){let s='';for(let i=0;i<n;i++){const a=(i*137.5+seed*20)*Math.PI/180,d=Math.sqrt((i+.5)/n);
+ const x=cx+Math.cos(a)*rx*d,y=cy+Math.sin(a)*ry*d,r=8+((i*13+seed)%6);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${C.oHair}" ${K} ${sw(1.6)}/><path d="M${(x-4).toFixed(1)} ${(y-1).toFixed(1)} q4 -5 8 0" fill="none" stroke="#5a3c2a" stroke-width="1.6"/>`}return s}
+function omarFace(e='sleep'){
+  const eyes=e==='sleep'?`<path d="M-24 -4 Q-16 3 -8 -4 M8 -4 Q16 3 24 -4" fill="none" ${K} ${sw(3)}/>`:
+   `<circle cx="-16" cy="-6" r="9" fill="#fff" ${K} ${sw(2.5)}/><circle cx="16" cy="-6" r="9" fill="#fff" ${K} ${sw(2.5)}/><circle cx="-15" cy="-5" r="3.2" fill="${C.ink}"/><circle cx="15" cy="-5" r="3.2" fill="${C.ink}"/>`;
+  const brows=e==='sleep'?`<path d="M-26 -16 L-8 -14 M8 -14 L26 -16" ${K} ${sw(4)}/>`:`<path d="M-28 -24 Q-17 -33 -6 -24 M6 -24 Q17 -33 28 -24" fill="none" ${K} ${sw(4.5)}/>`;
+  const mouth=e==='sleep'?`<ellipse cx="0" cy="30" rx="5" ry="4" fill="#5b1f1f" ${K} ${sw(2)}/>`:`<ellipse cx="0" cy="31" rx="9" ry="10" fill="#5b1f1f" ${K} ${sw(2.5)}/>`;
+  return `<ellipse cx="-33" cy="4" rx="7" ry="10" fill="${C.oSkin}" ${K} ${sw(2.5)}/><ellipse cx="33" cy="4" rx="7" ry="10" fill="${C.oSkin}" ${K} ${sw(2.5)}/>
+<path d="M-31 -20 Q-34 26 -16 44 Q0 56 16 44 Q34 26 31 -20 Q26 -46 0 -48 Q-26 -46 -31 -20Z" fill="${C.oSkin}" ${K} ${sw(3)}/>
+<path d="M-31 2 Q-33 36 -14 48 Q0 58 14 48 Q33 36 31 2 Q28 18 18 22 Q8 20 0 22 Q-8 20 -18 22 Q-28 18 -31 2Z" fill="${C.oBeard}" ${K} ${sw(2)}/>
+<path d="M-14 22 Q0 15 14 22 Q0 19 -14 22Z" fill="#241811"/>${mouth}
+<path d="M0 -4 Q-5 9 -6 12 Q0 15 6 12" fill="none" ${K} ${sw(2.5)}/>${eyes}${brows}
+${curls(0,-40,40,20,30,3)}`}
+function omarSlump(x,y,s=1,r=-62,withCalc=true){return G(`translate(${x} ${y}) scale(${s})`,`
+<path d="M30 -60 Q90 -120 170 -80 Q210 -40 200 40 L90 60 Q40 20 20 -20Z" fill="${C.sw}" ${K} ${sw(3)}/>
+<path d="M60 -84 Q120 -96 176 -60 M44 -58 Q110 -74 190 -30 M34 -34 Q100 -46 198 4" fill="none" stroke="${C.stripe}" stroke-width="10"/>
+<path d="M10 30 Q-60 70 -140 120 L-128 150 Q-50 110 30 70Z" fill="${C.sw}" ${K} ${sw(3)}/>
+<path d="M-70 76 L-56 104 M-90 90 L-76 116" stroke="${C.stripe}" stroke-width="9"/>
+<path d="M-134 118 Q-170 128 -176 150 Q-170 166 -150 160 L-126 150Z" fill="${C.oSkin}" ${K} ${sw(2.5)}/>
+${withCalc?calc(-170,150,.9,-30):''}
+${G(`rotate(${r})`,omarFace('sleep'))}`)}
+function omarUp(x,y,s=1){return G(`translate(${x} ${y}) scale(${s})`,`
+<path d="M-12 44 L-12 64 L12 64 L12 44Z" fill="${C.oSkin2}" ${K} ${sw(2)}/>
+<path d="M-26 58 Q0 50 26 58 L24 74 L-24 74Z" fill="#2c3036" ${K} ${sw(2)}/>
+<path d="M-34 66 Q-76 70 -88 96 L-100 300 L100 300 L88 96 Q76 70 34 66 Q0 80 -34 66Z" fill="${C.sw}" ${K} ${sw(3)}/>
+<path d="M-94 170 L94 170 M-96 198 L96 198 M-97 226 L97 226" stroke="${C.stripe}" stroke-width="14"/>
+<path d="M-100 300 L100 300" ${K} ${sw(3)}/>
+${omarFace('shock')}
+${speed(-120,-40,4,30,-20)}${speed(90,-40,4,30,20)}`)}
+
+/* ---------- frames ---------- */
+const P=[];const add=(scene,id,time,shot,action,audio,draw)=>P.push({scene,id,time,shot,action,audio,draw});
+
+add(1,'S1·01','0:00–0:03','ECU, high angle · slow dolly left→right across the desk','Pan over the "crime scene": empty coffee cups, an open KD box, cold mac and cheese, diff-eq notes, exam sheets.','Room tone, distant fluorescent hum',()=>svg(`${deskTop()}
+${paper(70,520,-14,'notes',1.25)}${paper(250,560,10,'exam',1.2)}${sleeveDoc(120,370,-8)}${notebook(280,400,12)}
+${kdBox(270,230,1.05,24,true)}${bowl(110,250,1.15)}${redCup(60,110,1,0)}${whiteCup(170,96,1,0)}${redCup(300,90,1,95,true)}
+${caption(14,14,200,'Camera pans →',14)}<path d="M40 600 L320 600" ${K} ${sw(4)} marker-end="url(#arr)"/>`));
+
+add(1,'S1·02','0:03–0:05','CU, high angle · dolly ends on Omar','The pan lands on Omar, face-down on the desk, calculator still in his hand.','Hold. One beat of silence',()=>svg(`${deskTop()}
+${paper(250,520,12,'exam',1.2)}${paper(110,440,-18,'notes',1.1)}${redCup(300,330,.9,0)}${whiteCup(316,430,.85,-80)}
+${omarSlump(215,150,1.05)}${caption(14,14,190,'…calculator still in hand.',13)}`));
+
+add(1,'S1·03','0:05–0:07','MS · locked off, eye level · presenter spot','Chet stands at the end of the desk behind Omar, hands relaxed, and speaks to camera.','CHET: "Unfortunately, we\'ve lost another engineering student to finals season."',()=>svg(`${room()}${tablesPresenter()}
+${chet(170,230,.92,{m:'talk',b:'flat',p:'rest'})}
+<path d="M-10 520 L370 470 L370 640 L-10 640Z" fill="url(#tableG)" ${K} ${sw(3)}/>
+${omarSlump(120,560,.82,-62,false)}${redCup(320,560,.65,0)}
+${balloon(14,30,250,"Unfortunately, we've lost another engineering student to finals season.",[124,252],15)}`));
+
+add(1,'S1·04','0:07–0:08','Insert ECU · handheld','Chet presses two fingers to Omar\'s wrist. Nothing. He glances up.','Tiny tick of a wall clock',()=>svg(`${deskTop(false)}
+${paper(250,460,10,'exam',1.3)}
+<path d="M380 120 Q260 160 160 300 L210 340 Q300 220 380 190Z" fill="${C.sw}" ${K} ${sw(3)}/><path d="M300 150 L330 200 M260 180 L292 228" stroke="${C.stripe}" stroke-width="12"/>
+<path d="M170 296 Q120 330 110 380 Q130 410 170 390 L214 340Z" fill="${C.oSkin}" ${K} ${sw(3)}/>${calc(110,430,1.4,-20)}
+<path d="M-20 360 L110 300 L126 338 L-20 420Z" fill="${C.hood}" ${K} ${sw(3)}/>
+<path d="M110 300 Q150 280 180 300 Q186 312 174 316 L132 320 Q150 330 172 330 Q180 340 170 346 L126 340Z" fill="${C.cSkin}" ${K} ${sw(3)}/>
+${sfx('...',250,250,60,0,'#fff')}${caption(14,14,170,'Checks pulse.',14)}`));
+
+add(1,'S1·05','0:08–0:10','MCU · slow push-in','Chet looks straight into the lens, deadpan, one palm up.','CHET: "Now, we could call an ambulance… but we\'re engineers. Let\'s do some math."',()=>svg(`${room()}${tablesPresenter()}${chet(180,250,1.25,{m:'smirk',b:'sk',p:'gesture'})}
+${balloon(14,24,230,"Now, we could call an ambulance…",[126,282],15)}${balloon(150,128,196,"…but we're engineers. Let's do some math.",[240,282],15)}`));
+
+add(2,'S2·01','0:10–0:12','MS · locked off','Chet raises a digital thermometer and "reads" the room.','CHET: "Room temperature? Twenty degrees."',()=>svg(`${room()}${tablesPresenter()}${chet(140,250,1.05,{m:'talk',b:'up',p:'thermo'})}
+${balloon(150,30,196,"Room temperature? Twenty degrees.",[192,282],15)}${sfx('BEEP!',300,250,34,10)}`));
+
+add(2,'S2·02','0:12–0:14','CU · over Omar\'s head','The thermometer points at Omar\'s forehead. The screen reads 30.0 °C.','SFX: beep · CHET: "Body temperature? Thirty degrees."',()=>svg(`${deskTop(false)}
+${omarSlump(250,420,1.4,-62,false)}
+${thermo(130,230,1.6,18,'30.0')}<path d="M-20 262 L62 244 L72 290 L-20 312Z" fill="${C.hood}" ${K} ${sw(3)}/><ellipse cx="80" cy="282" rx="19" ry="17" fill="${C.cSkin}" ${K} ${sw(3)}/>
+${sfx('BEEP!',290,190,44,-6)}${balloon(14,24,230,"Body temperature? Thirty degrees.",[60,150],15,'CHET (OFF)')}`));
+
+add(2,'S2·03','0:14–0:15','Time card over the desk · hard cut','"An hour later": the cup pile has grown. The red mug is now lying on its side.','SFX: clock tick ×3, whoosh',()=>svg(`${deskTop()}
+${redCup(70,330,.9,0)}${redCup(140,350,.9,0)}${whiteCup(210,340,.9,0)}${redCup(280,350,.9,0)}${whiteCup(100,440,.9,70)}${redCup(230,450,.9,-80,true)}${kdBox(300,520,.8,30,true)}
+<circle cx="180" cy="160" r="70" fill="#fff" ${K} ${sw(5)}/><path d="M180 160 L180 110 M180 160 L216 178" ${K} ${sw(6)}/><circle cx="180" cy="160" r="6" fill="${C.ink}"/>
+${sfx('ONE HOUR LATER…',180,280,40,-4)}`));
+
+add(2,'S2·04','0:15–0:16','ECU · thermometer screen','Same angle as S2·02. The screen now reads 28.0 °C.','SFX: beep · CHET: "An hour later? Twenty-eight."',()=>svg(`${deskTop(false)}
+${omarSlump(250,420,1.4,-62,false)}${thermo(130,230,1.6,18,'28.0')}<path d="M-20 262 L62 244 L72 290 L-20 312Z" fill="${C.hood}" ${K} ${sw(3)}/><ellipse cx="80" cy="282" rx="19" ry="17" fill="${C.cSkin}" ${K} ${sw(3)}/>
+${sfx('BEEP!',290,190,44,-6)}${balloon(14,24,220,"An hour later? Twenty-eight.",[60,150],15,'CHET (OFF)')}`));
+
+add(2,'S2·05','0:16–0:20','CU · Chet leans into the lens','Chet leans in, eyebrows up, deadly serious.','CHET: "Can we figure out exactly when differential equations killed him?"',()=>svg(`${room()}${chet(180,330,1.85,{m:'talk',b:'up',p:'rest'})}
+${balloon(16,24,328,"Can we figure out exactly when differential equations killed him?",[272,378],17)}`));
+
+const screen=(inner)=>svg(`<rect width="360" height="640" fill="#2a2c31"/>${ipad(14,40,332,560,inner)}`);
+add(3,'S3·01','0:20–0:30','Screen recording, full frame · iPad','Chet writes Newton\'s Law of Cooling with the stylus.','CHET (V.O.): "Newton\'s Law of Cooling tells us that the rate at which something cools is proportional to the temperature difference between the object and its surroundings."',()=>screen(`
+${hand(40,110,"Newton's Law of Cooling",30,'#c8202e')}<path d="M40 118 L300 118" stroke="#c8202e" stroke-width="2.5"/>
+${hand(50,190,'dT/dt = −k (T − 20)',36)}
+${hand(60,240,'↑ rate',22,'#555')}${hand(190,240,'↑ difference',22,'#555')}
+${hand(50,300,'T_env = 20 °C',24,'#3a3a6a')}
+`).replace('</svg>',`${vo(20,440,320,"Newton's Law of Cooling: the rate something cools is proportional to the temperature difference between it and its surroundings.",13)}</svg>`));
+
+add(3,'S3·02','0:30–0:38','Screen recording','Separate, integrate, general solution.','CHET (V.O.): "Separate, integrate, and we get this."',()=>screen(`
+${hand(40,110,'∫ dT/(T − 20) = −∫ k dt',30)}
+${hand(40,170,'ln|T − 20| = −kt + c',30)}
+${hand(40,250,'T(t) = 20 + C e^(−kt)',36,'#0b6b3a')}<rect x="32" y="214" width="296" height="52" rx="10" fill="none" stroke="#0b6b3a" stroke-width="3"/>
+`).replace('</svg>',`${vo(20,470,320,"Separate, integrate, and we get this.",15)}</svg>`));
+
+add(3,'S3·03','0:38–0:48','Screen recording','Substitute both readings and simplify. t = 0 is the first reading.','CHET (V.O.) over the writing',()=>screen(`
+${hand(40,100,'t = 0 (1st reading): T = 30',26)}
+${hand(60,140,'30 = 20 + C  →  C = 10',28,'#0b6b3a')}
+${hand(40,210,'t = 1 h: T = 28',26)}
+${hand(60,250,'28 = 20 + 10e^(−k)',28)}
+${hand(60,292,'k = ln 1.25 ≈ 0.223 /h',28,'#0b6b3a')}
+`).replace('</svg>',`${caption(20,480,320,'Substitutes the two readings, simplifies.',13)}</svg>`));
+
+add(3,'S3·04','0:48–0:58','Screen recording','Plug in 37 °C and solve for t.','CHET (V.O.): "Now, assuming his body temperature was thirty-seven degrees when he died, we substitute thirty-seven and solve for time."',()=>screen(`
+${hand(40,100,'37 = 20 + 10 e^(−0.223 t)',28)}
+${hand(60,150,'e^(−0.223 t) = 1.7',28)}
+${hand(60,200,'t = −ln 1.7 / 0.223',28)}
+${hand(60,250,'t ≈ −2.38 h',34,'#c8202e')}
+`).replace('</svg>',`${vo(20,420,320,"Assuming his body temperature was thirty-seven degrees when he died, we substitute thirty-seven and solve for time.",13)}</svg>`));
+
+add(3,'S3·05','0:58–1:05','MCU · Chet turns the iPad to camera','He circles the answer and holds it up like evidence.','CHET: "Two hours and twenty-three minutes ago."',()=>svg(`${room()}${tablesPresenter()}${chet(180,250,1.2,{m:'talk',b:'flat',p:'rest'})}
+${ipad(70,330,220,170,`${hand(18,60,'t ≈ −2.38 h',26)}${hand(18,110,'= 2 h 23 min',30,'#c8202e')}<ellipse cx="96" cy="100" rx="90" ry="30" fill="none" stroke="#c8202e" stroke-width="4" transform="rotate(-4 96 100)"/>`,-3)}
+<path d="M64 470 q-6 26 20 26 l14 -6 q-6 -22 -34 -20Z" fill="${C.cSkin}" ${K} ${sw(2.5)}/><path d="M290 460 q24 2 18 30 l-18 4 q-4 -20 0 -34Z" fill="${C.cSkin}" ${K} ${sw(2.5)}/>
+${balloon(20,26,240,"Two hours and twenty-three minutes ago.",[126,282],16)}`));
+
+add(4,'S4·01','1:05–1:08','MS · Omar slumped in the foreground, Chet behind','Back to the scene. Chet, arms crossed, gives the verdict.','CHET: "Cause of death? Separation of variables."',()=>svg(`${room()}${tablesPresenter()}${chet(200,220,.95,{m:'talk',b:'sk',p:'cross'})}
+<path d="M-10 500 L370 450 L370 640 L-10 640Z" fill="url(#tableG)" ${K} ${sw(3)}/>
+${omarSlump(140,550,.8,-62,true)}${whiteCup(320,540,.6,0)}
+${balloon(14,26,232,"Cause of death? Separation of variables.",[156,248],16)}`));
+
+add(4,'S4·02','1:08–1:10','MCU · Omar · whip-tilt up with him','Omar shoots upright, eyes wide, curls bouncing.','SFX: gasp · OMAR: "Is this going to be on the final?"',()=>svg(`${room()}<path d="M-10 520 L370 520 L370 640 L-10 640Z" fill="url(#tableG)" ${K} ${sw(3)}/>
+${omarUp(180,330,1.35)}${sfx('GASP!',290,250,44,12)}
+${balloon(14,26,250,"Is this going to be on the final?",[238,372],18)}`));
+
+add(4,'S4·03','1:10–1:12','CU · Chet · locked off','No reaction at all. One word.','CHET: "Absolutely."',()=>svg(`${room()}${chet(180,330,1.85,{m:'flat',b:'flat',p:'rest'})}
+${balloon(90,40,180,"Absolutely.",[268,378],22)}`));
+
+add(4,'S4·04','1:12–1:15','MS · high angle on the desk','Omar collapses face-down again. Papers jump.','SFX: THUD, paper flutter',()=>svg(`${deskTop()}
+${paper(80,520,-30,'exam',1.1)}${paper(280,500,24,'notes',1.1)}${redCup(300,360,.85,0)}
+${omarSlump(215,190,1.05,-62,true)}
+${G('translate(60 360) rotate(-25)',`<rect x="-30" y="-38" width="60" height="76" fill="${C.paper}" ${K} ${sw(2.5)}/>`)}${G('translate(300 220) rotate(30)',`<rect x="-30" y="-38" width="60" height="76" fill="${C.paper}" ${K} ${sw(2.5)}/>`)}
+${sfx('THUD.',180,470,70,-6,'#ff6b4a')}`));
+
+add(5,'S5·01','1:15–1:18','MCU · Chet to camera · step in','Chet points at the viewer.','CHET: "Don\'t become another statistic. ENGR 213 final exam crash course. Chet\'s Way."',()=>svg(`${room()}${tablesPresenter()}${chet(180,250,1.25,{m:'talk',b:'flat',p:'point'})}
+${balloon(14,22,250,"Don't become another statistic.",[126,282],16)}${balloon(110,108,236,"ENGR 213 final exam crash course. Chet's Way.",[240,282],16)}`));
+
+add(5,'S5·02','1:18–1:20','End card · motion graphics','Logo, crash-course date and registration info.','Music sting',()=>svg(`<rect width="360" height="640" fill="#0f1b2d"/><rect width="360" height="640" fill="url(#dots)" opacity=".6"/>
+<rect x="90" y="70" width="180" height="90" rx="12" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="180" y="122" font-family="${FD}" font-size="26" fill="#fff" text-anchor="middle">QIN ACADEMY LOGO</text>
+${sfx('ENGR 213',180,250,64,-3)}
+<text x="180" y="300" font-family="${FD}" font-size="30" fill="#fff" text-anchor="middle">FINAL EXAM CRASH COURSE</text>
+<text x="180" y="346" font-family="${FD}" font-size="34" fill="${C.hl}" text-anchor="middle">CHET'S WAY</text>
+<rect x="40" y="410" width="280" height="50" rx="8" fill="#fff"/><text x="180" y="443" font-family="${FC}" font-weight="700" font-size="18" fill="${C.ink}" text-anchor="middle">DATE: [TBD]</text>
+<rect x="40" y="476" width="280" height="50" rx="8" fill="${C.red}"/><text x="180" y="509" font-family="${FC}" font-weight="700" font-size="18" fill="#fff" text-anchor="middle">REGISTER: [LINK TBD]</text>`));
+
+/* ---------- render ---------- */
+const SCENES={1:['Scene 1 — The Hook','0:00–0:10'],2:['Scene 2 — The Investigation','0:10–0:20'],3:['Scene 3 — The Solution','0:20–1:05'],4:['Scene 4 — The Punchline','1:05–1:15'],5:['Scene 5 — Call to Action','1:15–1:20']};
+const q=new URLSearchParams(location.hash.slice(1));const only=q.get('p'),onlyScene=q.get('scene');
+if(only)document.body.classList.add('single');
+const board=document.getElementById('board');let html='';
+for(const n of [1,2,3,4,5]){
+  if(onlyScene&&+onlyScene!==n)continue;
+  const ps=P.filter(p=>p.scene===n&&(!only||p.id.replace('·','-')===only));if(!ps.length)continue;
+  html+=`<section class="scene"><h2>${SCENES[n][0]}<small>${SCENES[n][1]}</small></h2><div class="strip">`;
+  for(const p of ps){html+=`<figure class="panel" id="${p.id.replace('·','-')}">${p.draw()}<figcaption><div class="id">${p.id}<span>${p.time}</span></div>
+  <dl><dt>Shot</dt><dd>${p.shot}</dd><dt>Action</dt><dd>${p.action}</dd><dt>Audio</dt><dd>${p.audio}</dd></dl>
+  ${p.id==='S3·05'?'<p class="flag">Math check: 2 h 23 min is counted from the FIRST reading (30 °C). From the second reading it is 3 h 23 min.</p>':''}
+  ${p.id==='S2·03'?'<p class="flag">Not in the script: a time card that shows the hour passing.</p>':''}</figcaption></figure>`}
+  html+=`</div></section>`}
+board.innerHTML=html;
+</script>
+</body>
+</html>
