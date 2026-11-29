@@ -37,6 +37,39 @@ After saving, show me the image and list anything that differs from the referenc
 
 ---
 
+## 1b. Chet, dressed from the base sheet (use this one)
+
+The base sheet `Qin Academy/Chet/Chet - Character Sheet.png` has his face and body in plain black (close-up, front, back, grey background). This prompt keeps that identity and layout and puts him in the ad wardrobe.
+
+```
+Make a new character sheet image. Do not change or overwrite any existing file.
+
+Base (identity, body and layout — match exactly):
+- Qin Academy/Chet/Chet - Character Sheet.png
+Wardrobe reference (the real outfit to copy):
+- Qin Academy/engr213-ad-01/refs/chet-front.jpg
+- Qin Academy/engr213-ad-01/refs/chet-closeup.jpg
+- Qin Academy/engr213-ad-01/refs/chet-ipad.jpg
+
+Output: Qin Academy/Chet/Chet - Character Sheet - ENGR213 wardrobe v1.png (if it exists, save as v2, v3).
+
+Keep from the base sheet: the same man, same face, hair, beard, skin tone, body build and height; the same three panels in the same order and proportions — face close-up (left), full-body FRONT (middle), full-body BACK (right); the same flat mid-grey studio background, thin light divider lines, even soft light and neutral standing pose with arms relaxed. In the FRONT panel, show the full head and face (do not crop at the chin).
+
+Change only the clothes and add glasses:
+1. Thin rectangular glasses, black/gunmetal metal frame, clear lenses — on in the close-up and front panel.
+2. Oversized heavyweight hoodie, pale blue-grey (#B9C3C7), raglan sleeves with visible seam lines, kangaroo pocket, ribbed cuffs and hem, hood down with charcoal-grey lining showing at the neck, no logo. Hem sits at the hip.
+3. Black crew-neck T-shirt, a little of its hem showing below the hoodie.
+4. Black slim joggers with a black drawstring hanging at the front, tapered at the ankle.
+5. Low-top sneakers, white with black overlays (panda colour-way), no brand logo.
+BACK panel: plain hoodie back with the hood lying flat, joggers, sneaker heels.
+
+Photoreal, sharp fabric texture, no text, no logos, no watermark, nothing else changed.
+
+After saving, show me the image next to the base sheet and list anything that drifted (face, beard, build, background).
+```
+
+---
+
 ## 2. The student
 
 ```
