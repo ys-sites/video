@@ -156,4 +156,9 @@ Merci !
 ### Diapo 15 — Sources
 (Les trois élèves ensemble.)
 
-Voici nos sources : trois publications de l'UNESCO, l'article de Samuel Roberge dans le Journal de Montréal, la publication de Samuel Bernatchez et Bénédict Bouchard à l'Université Laval, et l'article d'Isabelle Burgun à l'Agence Science-Presse. Avez-vous des questions ?
+Voici nos sources : trois publications de l'UNESCO, l'article de Samuel Roberge dans le Journal de Montréal, la publication de Samuel Bernatchez et Bénédict Bouchard à l'Université Laval, et l'article d'Isabelle Burgun à l'Agence Science-Presse.
+
+### Diapo 16 — Merci de votre écoute !
+(Les trois élèves ensemble, face à la classe.)
+
+Merci de votre écoute ! Avez-vous des questions ?
