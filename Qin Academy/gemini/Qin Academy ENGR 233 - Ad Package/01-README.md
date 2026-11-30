@@ -13,10 +13,10 @@ The second Qin Academy ad, for the ENGR 233 final-exam crash course. Chet interv
 | 02-script.md | The script, word for word: 5 scenes, 0–80 s |
 | 03-storyboard-comic.pdf | **Start here.** The full storyboard as a 5-page colour comic, one page per scene |
 | 04–08 storyboard-page-*.png | The same 5 comic pages as images (1024×1536) |
-| 09-character-chet.jpg | **Chet's main sheet:** face, front, back in the buffalo-plaid flannel, cream tee, dark jeans. This is the look used in the storyboard |
+| 09-character-chet.png | **Chet's main sheet:** face, front, back on plain grey, in the buffalo-plaid flannel, cream tee, dark jeans and brown boots. This is the look used in the storyboard |
 | 10-character-chet-earlier-prison-wall.png | Earlier Chet look (short-sleeve checkered shirt, prison wall). Replaced by 09 |
 | 11-character-chet-earlier-classroom.png | Earlier Chet look (blue-and-white checkered shirt, classroom). Replaced by 09 |
-| 12-character-omar.png | **Omar's sheet:** face, front, back in the orange jumpsuit ("CONCORDIA FINALS JAIL" on the chest, "FINALS JAIL" on the back) |
+| 12-character-omar.png | **Omar's main sheet:** face, front, back on plain grey, in the orange jumpsuit ("CONCORDIA FINALS JAIL" on the chest, "FINALS JAIL" on the back) |
 | 13-location-prison-cell-sheet.png | The prison cell: wide cell, interview spot, behind the bars, the curved ceiling |
 | 14-prompts-sheets-and-comic.md | The prompts used to make the sheets and the comic pages, plus the worked maths |
 
