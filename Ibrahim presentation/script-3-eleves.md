@@ -158,7 +158,7 @@ Merci !
 
 Voici nos sources : trois publications de l'UNESCO, l'article de Samuel Roberge dans le Journal de Montréal, la publication de Samuel Bernatchez et Bénédict Bouchard à l'Université Laval, et l'article d'Isabelle Burgun à l'Agence Science-Presse.
 
-### Diapo 16 — Merci de votre écoute !
+### Diapo 16 — Merci de nous avoir écoutés !
 (Les trois élèves ensemble, face à la classe.)
 
-Merci de votre écoute ! Avez-vous des questions ?
+Merci de nous avoir écoutés ! Avez-vous des questions ?
